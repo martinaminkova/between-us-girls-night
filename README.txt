@@ -23,3 +23,18 @@ BETWEEN US – GIRLS' NIGHT
 11. След публикуването GitHub ще покаже адреса на играта в Settings > Pages.
 
 Бележка: GitHub Pages е безплатен за публични repositories. Играта в тази версия не събира лични данни и не обработва плащания.
+
+#playing-card {
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease,
+    filter 0.35s ease;
+  transform-origin: center;
+  backface-visibility: hidden;
+}
+
+#playing-card.card-flipping {
+  transform: perspective(1000px) rotateY(90deg) scale(0.94);
+  opacity: 0;
+  filter: blur(2px);
+}
