@@ -7,3 +7,62 @@ h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(64px,15vw,92px
 .game-screen{padding:30px 24px 24px;align-items:center}.game-topline{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:430px}.game-topline .eyebrow{text-align:left;font-size:9px}.game-topline strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:27px}.game-topline strong small{font-size:16px;font-weight:500}.restart-btn{border:1px solid #d7ad8e;border-radius:999px;background:rgba(255,255,255,.22);padding:11px 15px;color:var(--ink);font-size:10px;letter-spacing:.14em;font-weight:800}.progress-track{height:4px;border-radius:9px;background:rgba(255,255,255,.65);width:100%;max-width:430px;margin:17px 0 25px;overflow:hidden}.progress-track div{height:100%;width:0;background:#a57932;border-radius:9px;transition:width .25s}.playing-card-wrap{width:min(100%,390px);display:flex;justify-content:center;align-items:center;flex:1;min-height:0}.playing-card{display:block;width:auto;height:auto;max-width:100%;max-height:min(58svh,570px);object-fit:contain;border-radius:13px;box-shadow:var(--shadow)}.card-category-label{font-size:9px;letter-spacing:.24em;font-weight:800;margin:10px 0 12px;color:#815168}.next-btn{width:min(100%,390px);min-height:58px}.change-categories{margin-top:8px}.finished-screen{align-items:center;justify-content:center;text-align:center}.finish-star{font-size:70px;color:#c69a43;margin:28px 0 8px}.finished-screen h2{max-width:360px}.finished-screen p{font-size:13px;color:#82566a;margin:8px 0 34px}.finished-screen .primary-btn{width:min(100%,330px)}.finished-screen .text-btn{margin-top:12px}.modal{position:absolute;inset:0;background:rgba(58,24,41,.35);display:none;align-items:center;justify-content:center;padding:22px;z-index:5}.modal.open{display:flex}.modal-card{width:100%;max-width:360px;background:#fff0ed;border:1px solid #e3b3a0;border-radius:24px;padding:26px 22px;text-align:center;box-shadow:var(--shadow)}.modal-card h2{font:600 32px 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}.modal-card p{font-size:12px;line-height:1.5;color:#82566a}.modal-actions{display:flex;gap:10px;margin-top:22px}.modal-actions button{flex:1;min-height:48px;font-size:10px;letter-spacing:.08em;padding:0 8px}.secondary-btn{border:1px solid #d5a78c;border-radius:999px;background:transparent;color:var(--ink);font-weight:800}
 @media(max-width:420px){body{padding:0}.app-shell{min-height:100svh;border-radius:0;border:0}.screen{min-height:100svh;padding-left:22px;padding-right:22px}.category-option{min-height:78px}.category-option strong{font-size:22px}.section-heading{margin:24px 0 20px}.playing-card{max-height:56svh}}
 @media(min-width:700px){body{padding:24px}.app-shell,.screen{min-height:850px}}
+
+/* BETWEEN US – PREMIUM ANIMATIONS */
+
+.playing-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.35s ease,
+    filter 0.35s ease;
+}
+
+.playing-card.card-flipping {
+  transform: rotateY(90deg) scale(0.94);
+  opacity: 0;
+  filter: blur(3px);
+}
+
+.screen {
+  animation: screenEnter 0.55s ease both;
+}
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+button {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.category-card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
