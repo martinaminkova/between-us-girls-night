@@ -25,7 +25,7 @@ function startGame(){
 function renderCard(){
   if(currentIndex>=deck.length){show('finished');return;}
   const item=deck[currentIndex];
-  $('playing-card').src=`cards/${String(item.number).padStart(2,'0')}.png`;
+  $('playing-card').src=`${String(item.number).padStart(2,'0')}.png`;
   $('playing-card').alt=`Карта ${item.number} – ${categories[item.category].label}`;
   $('card-category').textContent=categories[item.category].label;
   $('progress').innerHTML=`${currentIndex+1} <small>от ${deck.length}</small>`;
