@@ -37,7 +37,31 @@ $('start-btn').addEventListener('click',()=>show('categories'));
 categoryButtons.forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.category;selected.has(key)?selected.delete(key):selected.add(key);updateSelection();}));
 $('select-all').addEventListener('click',()=>{if(selected.size===4)selected.clear();else Object.keys(categories).forEach(k=>selected.add(k));updateSelection();});
 $('begin-game').addEventListener('click',startGame);
-$('next-btn').addEventListener('click',()=>{currentIndex++;renderCard();});
+
+let changingCard = false;
+
+$('next-btn').addEventListener('click', async () => {
+  if (changingCard) return;
+  changingCard = true;
+
+  const card = $('playing-card');
+  const nextButton = $('next-btn');
+
+  nextButton.disabled = true;
+  card.classList.add('card-flipping');
+
+  await new Promise(resolve => setTimeout(resolve, 350));
+
+  currentIndex++;
+  renderCard();
+
+  requestAnimationFrame(() => {
+    card.classList.remove('card-flipping');
+    nextButton.disabled = false;
+    changingCard = false;
+  });
+});
+
 $('restart-btn').addEventListener('click',()=>{$('confirm-modal').classList.add('open');$('confirm-modal').setAttribute('aria-hidden','false');});
 function closeModal(){$('confirm-modal').classList.remove('open');$('confirm-modal').setAttribute('aria-hidden','true');}
 $('cancel-restart').addEventListener('click',closeModal);
